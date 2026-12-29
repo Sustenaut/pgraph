@@ -1,0 +1,53 @@
+{
+ "format": 1,
+ "layer": "publet",
+ "hosts": [],
+ "kinds": {
+  "corpus": {
+   "label": "corpus",
+   "icon": "library",
+   "colour": "#5c940d",
+   "size": 5
+  },
+  "publication": {
+   "label": "publication",
+   "icon": "file-text",
+   "colour": "#e8590c",
+   "sections": [
+    {
+     "title": "Version",
+     "field": "version",
+     "show": "text"
+    }
+   ]
+  },
+  "key": {
+   "label": "signing key",
+   "icon": "key-round",
+   "colour": "#a61e4d",
+   "sections": [
+    {
+     "title": "Algorithm",
+     "field": "algorithm",
+     "show": "code"
+    }
+   ]
+  }
+ },
+ "links": {
+  "signs": {
+   "label": "signs"
+  },
+  "succeeds": {
+   "label": "succeeds"
+  },
+  "cites": {
+   "label": "cites"
+  }
+ },
+ "tags": {
+  "superseded": {
+   "label": "superseded"
+  }
+ }
+}

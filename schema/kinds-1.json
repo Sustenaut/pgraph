@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Sustenaut/pgraph/schema/kinds-1.json",
+  "title": "pgraph kinds file, format 1",
+  "description": "How a layer's kinds look and what their panels show. Data only: an icon is a name from pgraph's set, a link is https to a host in hosts (pgraph checks the host when it reads and again when it fills the link), a section names a field and how to show it. No text holds < or >.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "layer",
+    "hosts",
+    "kinds"
+  ],
+  "properties": {
+    "format": {
+      "const": 1
+    },
+    "layer": {
+      "$ref": "#/$defs/name"
+    },
+    "hosts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$"
+      }
+    },
+    "kinds": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/kind"
+      }
+    },
+    "links": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "$ref": "#/$defs/words"
+          },
+          "colour": {
+            "$ref": "#/$defs/colour"
+          }
+        }
+      }
+    },
+    "tags": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "$ref": "#/$defs/words"
+          },
+          "icon": {
+            "$ref": "#/$defs/icon"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "field": {
+      "type": "string",
+      "pattern": "^[a-z_][a-z0-9_]*$"
+    },
+    "words": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^<>]*$"
+    },
+    "href": {
+      "type": "string",
+      "pattern": "^https://[^/{}?#\\s<>\"'\\\\]+/[^\\s<>\"'\\\\]*$"
+    },
+    "colour": {
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+    },
+    "icon": {
+      "enum": [
+        "circle",
+        "circle-dashed",
+        "puzzle",
+        "terminal",
+        "package",
+        "package-open",
+        "scale",
+        "flask-conical",
+        "square-function",
+        "sigma",
+        "network",
+        "boxes",
+        "server",
+        "container",
+        "workflow",
+        "hard-drive",
+        "database",
+        "cloud",
+        "globe",
+        "timer",
+        "folder-lock",
+        "file-text",
+        "key-round",
+        "git-branch",
+        "library",
+        "quote",
+        "link",
+        "book-open",
+        "shield-check",
+        "user"
+      ]
+    },
+    "kind": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "icon"
+      ],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/words"
+        },
+        "icon": {
+          "$ref": "#/$defs/icon"
+        },
+        "colour": {
+          "$ref": "#/$defs/colour"
+        },
+        "colour_by": {
+          "$ref": "#/$defs/field"
+        },
+        "size": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "open": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "href"
+            ],
+            "properties": {
+              "label": {
+                "$ref": "#/$defs/words"
+              },
+              "href": {
+                "$ref": "#/$defs/href"
+              }
+            }
+          }
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "field",
+              "show"
+            ],
+            "properties": {
+              "title": {
+                "$ref": "#/$defs/words"
+              },
+              "field": {
+                "$ref": "#/$defs/field"
+              },
+              "show": {
+                "enum": [
+                  "text",
+                  "list",
+                  "code",
+                  "tags"
+                ]
+              },
+              "item": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {
+                    "$ref": "#/$defs/words"
+                  },
+                  "note": {
+                    "$ref": "#/$defs/words"
+                  },
+                  "href": {
+                    "$ref": "#/$defs/href"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

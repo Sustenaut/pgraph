@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>pgraph example</title>
+    <style>
+      :root { --ink: #1f2328; --line: #d0d7de; --accent: #c2255c; font-family: system-ui, sans-serif; }
+      body { margin: 0; display: grid; grid-template: "bar bar" auto "stage side" 1fr / 1fr 320px; height: 100vh; }
+      header { grid-area: bar; display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+      header button[aria-pressed="true"] { background: #fbe4ec; }
+      #stage { grid-area: stage; position: relative; overflow: hidden; }
+      #graph { position: absolute; inset: 0 0 32px 0; }
+      #icons { position: absolute; inset: 0 0 32px 0; pointer-events: none; }
+      #legend { position: absolute; left: 12px; bottom: 6px; display: flex; gap: 12px; font-size: 13px; }
+      #legend svg, .pg-icon svg { width: 100%; height: 100%; }
+      #legend svg { width: 14px; height: 14px; vertical-align: -2px; }
+      #panel { grid-area: side; overflow: auto; padding: 12px; border-left: 1px solid var(--line); font-size: 14px; }
+      .pg-chip { background: #eef1f4; border-radius: 9px; padding: 1px 8px; margin-right: 4px; font-size: 12px; }
+      .pg-note { color: #656d76; }
+      .pg-faded { opacity: 0.25; }
+      .pg-links button { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>pgraph</strong>
+      <nav id="crumbs"></nav>
+      <button id="inside" type="button">Inside</button>
+      <button id="around" type="button">Connections</button>
+      <label>Layout <select id="layout"></select></label>
+    </header>
+    <div id="stage"><div id="graph"></div><div id="icons"></div><div id="legend"></div></div>
+    <aside id="panel"></aside>
+    <script src="main.js"></script>
+  </body>
+</html>

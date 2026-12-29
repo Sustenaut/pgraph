@@ -1,0 +1,90 @@
+{
+ "format": 1,
+ "layer": "publet",
+ "nodes": [
+  {
+   "id": "publet:corpus/pdc",
+   "kind": "corpus",
+   "label": "PDC corpus"
+  },
+  {
+   "id": "publet:doc/pdc/charter",
+   "kind": "publication",
+   "label": "Charter",
+   "parent": "publet:corpus/pdc",
+   "fields": {
+    "version": "1.2.0"
+   }
+  },
+  {
+   "id": "publet:doc/pdc/charter-1.1",
+   "kind": "publication",
+   "label": "Charter 1.1",
+   "parent": "publet:corpus/pdc",
+   "tags": [
+    "superseded"
+   ],
+   "fields": {
+    "version": "1.1.0"
+   }
+  },
+  {
+   "id": "publet:doc/pdc/method",
+   "kind": "publication",
+   "label": "Method",
+   "parent": "publet:corpus/pdc",
+   "fields": {
+    "version": "0.3.0"
+   }
+  },
+  {
+   "id": "publet:doc/pdc/glossary",
+   "kind": "publication",
+   "label": "Glossary",
+   "parent": "publet:corpus/pdc",
+   "fields": {
+    "version": "0.9.0"
+   }
+  },
+  {
+   "id": "publet:key/steward",
+   "kind": "key",
+   "label": "steward key",
+   "fields": {
+    "algorithm": "ML-DSA-87"
+   }
+  }
+ ],
+ "links": [
+  {
+   "source": "publet:key/steward",
+   "target": "publet:doc/pdc/charter",
+   "kind": "signs"
+  },
+  {
+   "source": "publet:key/steward",
+   "target": "publet:doc/pdc/method",
+   "kind": "signs"
+  },
+  {
+   "source": "publet:doc/pdc/charter",
+   "target": "publet:doc/pdc/charter-1.1",
+   "kind": "succeeds"
+  },
+  {
+   "source": "publet:doc/pdc/method",
+   "target": "publet:doc/pdc/glossary",
+   "kind": "cites"
+  },
+  {
+   "source": "publet:doc/pdc/glossary",
+   "target": "publet:doc/pdc/method",
+   "kind": "cites"
+  },
+  {
+   "source": "publet:doc/pdc/charter",
+   "target": "publet:doc/pdc/method",
+   "kind": "cites"
+  }
+ ]
+}

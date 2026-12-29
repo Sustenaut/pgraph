@@ -1,0 +1,11 @@
+{
+  "kind": "utility",
+  "ci": {
+    "release": false
+  },
+  "security": {
+    "sonar": {
+      "args": "-Dsonar.sources=src -Dsonar.tests=tests -Dsonar.coverage.exclusions=src/draw.ts"
+    }
+  }
+}

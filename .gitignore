@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+
+# Local secrets: never committed.
+.env
+/corpus/.publet/
+
+.venv
+.coverage
+examples/dist/
