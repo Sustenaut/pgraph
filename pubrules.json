@@ -7,5 +7,11 @@
     "sonar": {
       "args": "-Dsonar.sources=src -Dsonar.tests=tests -Dsonar.coverage.exclusions=src/draw.ts"
     }
+  },
+  "protect": {
+    "checks": [
+      "ci / passed"
+    ],
+    "release_app": 5529889
   }
 }
