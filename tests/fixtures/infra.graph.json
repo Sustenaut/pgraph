@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "layer": "infra",
+ "links_to": [
+  "code"
+ ],
+ "nodes": [
+  {
+   "id": "infra:image/engine",
+   "kind": "image",
+   "label": "convergence-engine image"
+  }
+ ],
+ "links": [
+  {
+   "source": "infra:image/engine",
+   "target": "code:package/pubbase",
+   "kind": "contains",
+   "label": "pubbase"
+  },
+  {
+   "source": "infra:image/engine",
+   "target": "code:package/pubtest",
+   "kind": "contains",
+   "label": "pubtest"
+  }
+ ]
+}

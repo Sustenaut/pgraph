@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Sustenaut/pgraph/schema/graph-1.json",
+  "title": "pgraph graph file, format 1",
+  "description": "What a layer writes: its nodes, each id starting with the layer's prefix, and its links. A link may end in a layer that links_to names. Rules the schema cannot say (a parent in the file, no node inside itself, ids once) pgraph checks when it reads.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "layer", "nodes", "links"],
+  "properties": {
+    "format": { "const": 1 },
+    "layer": { "$ref": "#/$defs/name" },
+    "links_to": { "type": "array", "items": { "$ref": "#/$defs/name" }, "uniqueItems": true },
+    "made": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["by"],
+      "properties": {
+        "by": { "$ref": "#/$defs/text" },
+        "at": { "$ref": "#/$defs/text" },
+        "from": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["repo", "commit"],
+            "properties": { "repo": { "$ref": "#/$defs/text" }, "commit": { "$ref": "#/$defs/text" } }
+          }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "label"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*:.+" },
+          "kind": { "$ref": "#/$defs/name" },
+          "label": { "$ref": "#/$defs/text" },
+          "parent": { "type": ["string", "null"], "minLength": 1 },
+          "summary": { "type": "string" },
+          "tags": { "type": "array", "items": { "$ref": "#/$defs/name" } },
+          "fields": { "type": "object" }
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "target", "kind"],
+        "properties": {
+          "source": { "$ref": "#/$defs/text" },
+          "target": { "type": "string", "pattern": "^[a-z][a-z0-9-]*:.+" },
+          "kind": { "$ref": "#/$defs/name" },
+          "weight": { "type": "integer", "minimum": 1 },
+          "label": { "$ref": "#/$defs/text" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "text": { "type": "string", "minLength": 1 }
+  }
+}

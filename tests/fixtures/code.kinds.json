@@ -1,0 +1,87 @@
+{
+ "format": 1,
+ "layer": "code",
+ "hosts": [
+  "github.com"
+ ],
+ "kinds": {
+  "package": {
+   "label": "package",
+   "icon": "package",
+   "colour_by": "package",
+   "size": 5,
+   "open": [
+    {
+     "label": "Source on GitHub",
+     "href": "https://github.com/{repo*}/tree/{commit}"
+    }
+   ]
+  },
+  "outside": {
+   "label": "no record",
+   "icon": "package-open",
+   "colour": "#868e96",
+   "size": 3.5
+  },
+  "cublet": {
+   "label": "cublet",
+   "icon": "puzzle",
+   "colour_by": "package",
+   "open": [
+    {
+     "label": "Open the code: {path}",
+     "href": "https://github.com/{repo*}/blob/{commit}/{path*}"
+    }
+   ]
+  },
+  "function": {
+   "label": "function",
+   "icon": "square-function",
+   "colour_by": "package",
+   "size": 3,
+   "open": [
+    {
+     "label": "Open {label}",
+     "href": "https://github.com/{repo*}/blob/{commit}/{path*}#L{line}"
+    }
+   ]
+  },
+  "rule": {
+   "label": "rule",
+   "icon": "scale",
+   "colour": "#7048e8",
+   "open": [
+    {
+     "label": "{file}",
+     "href": "https://github.com/{repo*}/blob/{commit}/{file*}#L{line}"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Scenarios",
+     "field": "scenarios",
+     "show": "list",
+     "item": {
+      "text": "{name}",
+      "note": "line {line}",
+      "href": "https://github.com/{repo*}/blob/{commit}/{file*}#L{line}"
+     }
+    }
+   ]
+  }
+ },
+ "links": {
+  "uses": {
+   "label": "uses"
+  },
+  "test": {
+   "label": "its scenarios ran"
+  }
+ },
+ "tags": {
+  "uncovered": {
+   "label": "no test ran it",
+   "icon": "circle-dashed"
+  }
+ }
+}

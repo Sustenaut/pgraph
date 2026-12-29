@@ -1,0 +1,17 @@
+{
+ "format": 1,
+ "layer": "infra",
+ "hosts": [],
+ "kinds": {
+  "image": {
+   "label": "image",
+   "icon": "container",
+   "colour": "#0c8599"
+  }
+ },
+ "links": {
+  "contains": {
+   "label": "contains"
+  }
+ }
+}

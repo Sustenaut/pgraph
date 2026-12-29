@@ -1,0 +1,170 @@
+{
+ "format": 1,
+ "layer": "code",
+ "made": {
+  "by": "a hand-written test file"
+ },
+ "nodes": [
+  {
+   "id": "code:package/pubbase",
+   "kind": "package",
+   "label": "pubbase",
+   "fields": {
+    "package": "pubbase",
+    "repo": "Sustenaut/pubbase",
+    "commit": "aaa111"
+   }
+  },
+  {
+   "id": "code:package/pubdep",
+   "kind": "package",
+   "label": "pubdep",
+   "fields": {
+    "package": "pubdep",
+    "repo": "Sustenaut/pubdep",
+    "commit": "0123abc"
+   }
+  },
+  {
+   "id": "code:package/pubint",
+   "kind": "outside",
+   "label": "pubint",
+   "summary": "No cublet record."
+  },
+  {
+   "id": "code:cublet/pubbase/errors",
+   "kind": "cublet",
+   "label": "errors",
+   "parent": "code:package/pubbase",
+   "fields": {
+    "package": "pubbase",
+    "repo": "Sustenaut/pubbase",
+    "commit": "aaa111",
+    "path": "src/pubbase/errors.py"
+   }
+  },
+  {
+   "id": "code:cublet/pubbase/canonical",
+   "kind": "cublet",
+   "label": "canonical",
+   "parent": "code:package/pubbase",
+   "fields": {
+    "package": "pubbase",
+    "repo": "Sustenaut/pubbase",
+    "commit": "aaa111",
+    "path": "src/pubbase/canonical.py"
+   }
+  },
+  {
+   "id": "code:cublet/pubdep/change",
+   "kind": "cublet",
+   "label": "change",
+   "parent": "code:package/pubdep",
+   "summary": "What changed in each cublet since a commit.",
+   "fields": {
+    "package": "pubdep",
+    "repo": "Sustenaut/pubdep",
+    "commit": "0123abc",
+    "path": "src/pubdep/change.py"
+   }
+  },
+  {
+   "id": "code:cublet/pubdep/ids",
+   "kind": "cublet",
+   "label": "ids",
+   "parent": "code:package/pubdep",
+   "fields": {
+    "package": "pubdep",
+    "repo": "Sustenaut/pubdep",
+    "commit": "0123abc",
+    "path": "src/pubdep/ids.py"
+   }
+  },
+  {
+   "id": "code:function/pubdep/change#Change.kind",
+   "kind": "function",
+   "label": "Change.kind",
+   "parent": "code:cublet/pubdep/change",
+   "fields": {
+    "package": "pubdep",
+    "repo": "Sustenaut/pubdep",
+    "commit": "0123abc",
+    "path": "src/pubdep/change.py",
+    "line": 40
+   }
+  },
+  {
+   "id": "code:function/pubdep/change#_rust",
+   "kind": "function",
+   "label": "_rust",
+   "parent": "code:cublet/pubdep/change",
+   "tags": [
+    "uncovered"
+   ],
+   "fields": {
+    "package": "pubdep",
+    "repo": "Sustenaut/pubdep",
+    "commit": "0123abc",
+    "path": "src/pubdep/change.py",
+    "line": 90
+   }
+  },
+  {
+   "id": "code:rule/pubdep/change.base",
+   "kind": "rule",
+   "label": "change.base",
+   "parent": "code:cublet/pubdep/change",
+   "summary": "The comparison is with the commit HEAD left the reference at.",
+   "fields": {
+    "package": "pubdep",
+    "repo": "Sustenaut/pubdep",
+    "commit": "0123abc",
+    "file": "tests/features/classify.feature",
+    "line": 12,
+    "scenarios": [
+     {
+      "name": "A moved reference",
+      "line": 14
+     },
+     {
+      "name": "A deleted reference",
+      "line": 22
+     }
+    ]
+   }
+  }
+ ],
+ "links": [
+  {
+   "source": "code:cublet/pubdep/change",
+   "target": "code:cublet/pubdep/ids",
+   "kind": "uses"
+  },
+  {
+   "source": "code:cublet/pubdep/change",
+   "target": "code:cublet/pubbase/errors",
+   "kind": "uses"
+  },
+  {
+   "source": "code:cublet/pubdep/ids",
+   "target": "code:cublet/pubbase/errors",
+   "kind": "uses"
+  },
+  {
+   "source": "code:cublet/pubbase/canonical",
+   "target": "code:cublet/pubbase/errors",
+   "kind": "uses"
+  },
+  {
+   "source": "code:cublet/pubdep/change",
+   "target": "code:package/pubint",
+   "kind": "uses"
+  },
+  {
+   "source": "code:rule/pubdep/change.base",
+   "target": "code:function/pubdep/change#Change.kind",
+   "kind": "test",
+   "weight": 4
+  }
+ ]
+}
