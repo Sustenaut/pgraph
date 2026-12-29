@@ -50,7 +50,7 @@ function section(doc: Document, s: Section, value: Value, lookup: (n: string) =>
     const ul = el(doc, "ul");
     for (const v of list.slice(0, LIST_LIMIT)) {
       const li = el(doc, "li");
-      const own = (n: string) => (isObject(v) && n in v ? v[n] : lookup(n));
+      const own = (n: string) => (isObject(v) && Object.hasOwn(v, n) ? v[n] : lookup(n));
       const text = s.item ? (fill(s.item.text, own) ?? scalar(v)) : scalar(v);
       const url = s.item?.href ? href(s.item.href, own, hosts) : undefined;
       li.append(url ? link(doc, url, text) : el(doc, "span", undefined, text));
@@ -70,7 +70,13 @@ export function panel(doc: Document, g: PGraph, kinds: Kinds, key: string): HTML
   const kind = kinds.kind(a.layer, a.kind);
   const hosts = kinds.hosts(a.layer);
   const lookup = (n: string): Value | undefined =>
-    n in a.fields ? a.fields[n] : n === "label" ? a.label : n === "id" ? key.slice(a.layer.length + 1) : undefined;
+    Object.hasOwn(a.fields, n)
+      ? a.fields[n]
+      : n === "label"
+        ? a.label
+        : n === "id"
+          ? key.slice(a.layer.length + 1)
+          : undefined;
 
   const box = el(doc, "section", "pg-panel");
   box.append(el(doc, "h2", undefined, a.label));
@@ -90,7 +96,7 @@ export function panel(doc: Document, g: PGraph, kinds: Kinds, key: string): HTML
   }
 
   for (const s of kind.sections ?? []) {
-    const v = a.fields[s.field];
+    const v = Object.hasOwn(a.fields, s.field) ? a.fields[s.field] : undefined;
     if (v !== undefined && v !== null && !(Array.isArray(v) && v.length === 0))
       box.append(section(doc, s, v, lookup, hosts));
   }

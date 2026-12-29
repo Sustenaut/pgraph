@@ -39,7 +39,7 @@ export function iconElement(doc: Document, name: string, colour = "#fff"): SVGSV
   svg.setAttribute("viewBox", `0 0 ${icons.width} ${icons.height}`);
   svg.setAttribute("aria-hidden", "true");
   svg.style.color = colour;
-  svg.innerHTML = set[name] ?? set.circle;
+  svg.innerHTML = Object.hasOwn(set, name) ? set[name] : set.circle;
   return svg;
 }
 

@@ -59,8 +59,34 @@ Feature: Kinds are data, never code
         | https://github.com/{repo}                    | {}                                                      | null                                                        |
         | https://github.com{path}                     | {"path": "@evil.example"}                              | null                                                        |
         | https://github.com/x?q={q}                   | {"q": "\"><script>"}                                    | https://github.com/x?q=%22%3E%3Cscript%3E                   |
+        | https://github.com/{owner}/{repo}/blob/x     | {"owner": "..", "repo": ".."}                          | null                                                        |
+        | https://github.com/a/{name}                  | {"name": "."}                                           | null                                                        |
+        | https://github.com/{name}                    | {"name": "\ud800"}                                      | null                                                        |
 
   Rule: A kind or a tag nobody describes is drawn plainly
+
+    Scenario: A kind, link or tag named like a property every object has is not described
+      Given the files "code.kinds.json"
+      And the graph file:
+        """
+        {"format": 1, "layer": "code", "nodes": [
+          {"id": "code:a", "kind": "constructor", "label": "a", "tags": ["constructor"]},
+          {"id": "code:b", "kind": "cublet", "label": "b", "fields": {"package": "pubdep"}}
+        ], "links": [{"source": "code:a", "target": "code:b", "kind": "constructor"}]}
+        """
+      When I look at the top
+      And the styles of the view are worked out
+      Then the result is:
+        """
+        {"code:a": "constructor, circle, #868e96", "code:b": "cublet, puzzle, #3b82c4"}
+        """
+
+    Scenario: An icon named like a property every object has is refused
+      Given the files "code.kinds.json"
+      And the kinds file's "kinds.cublet.icon" is "constructor"
+      When the kinds are read
+      Then it is refused, saying "kinds.cublet.icon must be one of pgraph's icons"
+      And the schema refuses the kinds file too
 
     Scenario: Styles come from the kinds, a stub and an unknown kind drawn plainly
       Given the files "code.graph.json, infra.graph.json, code.kinds.json"

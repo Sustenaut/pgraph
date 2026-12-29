@@ -24,6 +24,22 @@ Feature: Joining the layers' files
         }
         """
 
+    Scenario Outline: A stub takes the same name whatever order its links come in
+      Given the graph file:
+        """
+        {"format": 1, "layer": "infra", "links_to": ["code"], "nodes": [{"id": "infra:a", "kind": "image", "label": "a"}],
+         "links": [{"source": "infra:a", "target": "code:p", "kind": "contains", "label": "zeta"},
+                   {"source": "infra:a", "target": "code:p", "kind": "contains", "label": "alpha"}]}
+        """
+      And the links come <order>
+      When I read the label of "code:p"
+      Then the result is "alpha"
+
+      Examples:
+        | order          |
+        | as written     |
+        | in reverse     |
+
   Rule: Layers never link back to each other
 
     Scenario: Two layers that link to each other are refused

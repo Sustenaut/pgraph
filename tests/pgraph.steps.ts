@@ -105,11 +105,6 @@ Given("the kinds file's {string} is {string}", (world: World, key: string, text:
   set(begin(world).kinds.at(-1)!, key, value(text));
 });
 
-Given("the nodes of every file are in reverse order", (world: World) => {
-  for (const g of begin(world).graphs) (g.nodes as unknown[]).reverse();
-  world.graphs.reverse();
-});
-
 When("the files are read", async (world: World) => {
   await world.attempt(() => {
     const g = load(begin(world).graphs);
@@ -188,6 +183,16 @@ When("I search for {string}", async (world: World, text: string) => {
 
 When("I ask what {string} links to", async (world: World, key: string) => {
   await world.attempt(() => neighbours(graph(world), key));
+});
+
+Given("the links come as written", () => {});
+
+Given("the links come in reverse", (world: World) => {
+  for (const g of begin(world).graphs) (g.links as unknown[]).reverse();
+});
+
+When("I read the label of {string}", async (world: World, key: string) => {
+  await world.attempt(() => graph(world).getNodeAttribute(key, "label"));
 });
 
 When("I ask where {string} sits", async (world: World, key: string) => {

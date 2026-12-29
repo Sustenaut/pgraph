@@ -10,11 +10,14 @@ export interface State {
 
 export const START: State = { centre: null, mode: "inside", selected: null };
 
+/** An id encoded so that it never holds the separator: its dashes too. */
+const encode = (id: string) => encodeURIComponent(id).replace(/-/g, "%2D");
+
 /** `centre--mode[--selected]`, each id encoded; the start is empty. */
 export function writeState(s: State): string {
-  if (!s.centre) return s.selected ? `--inside--${encodeURIComponent(s.selected)}` : "";
-  const parts = [encodeURIComponent(s.centre), s.mode];
-  if (s.selected) parts.push(encodeURIComponent(s.selected));
+  if (!s.centre) return s.selected ? `--inside--${encode(s.selected)}` : "";
+  const parts = [encode(s.centre), s.mode];
+  if (s.selected) parts.push(encode(s.selected));
   return parts.join("--");
 }
 

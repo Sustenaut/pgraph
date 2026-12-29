@@ -11,6 +11,20 @@ Feature: Where a person is, kept in the address
         """
       Then the result is "code%3Acublet%2Fpubdep%2Fchange--around--code%3Afunction%2Fpubdep%2Fchange%23Change.kind"
 
+    Scenario: An id with two dashes in it comes back whole
+      When the state "#code%3Aa%2D%2Db--around--code%3Ac%2D%2Dd" is read
+      Then the result is:
+        """
+        {"centre": "code:a--b", "mode": "around", "selected": "code:c--d"}
+        """
+
+    Scenario: Dashes in an id are encoded, so they never read as the separator
+      When the state is written:
+        """
+        {"centre": "code:a--b", "mode": "inside", "selected": null}
+        """
+      Then the result is "code%3Aa%2D%2Db--inside"
+
     Scenario: The start is empty
       When the state is written:
         """

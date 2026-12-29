@@ -53,3 +53,18 @@ Feature: The side panel
       And the result includes "<script>alert(1)</script>"
       And the panel has a link "Open the code: javascript:alert(1)" to "https://github.com/x%22%3E%3Cscript%3E/blob/c/javascript%3Aalert(1)"
       And the panel holds only pgraph's own elements
+
+    Scenario: A broken character in a field gives no link, and the rest of the panel stands
+      Given the graph file:
+        """
+        {"format": 1, "layer": "code", "nodes": [
+          {"id": "code:x", "kind": "cublet", "label": "x", "fields": {"repo": "a/b", "commit": "c", "path": "\ud800", "__proto__": "p"}}
+        ], "links": []}
+        """
+      And the files "code.kinds.json"
+      When the panel of "code:x" is built
+      Then the result is:
+        """
+        ["x", "cublet", "Uses (0)", "Used by (0)"]
+        """
+      And the panel has no link

@@ -27,7 +27,7 @@ function palette(g: PGraph, kinds: Kinds) {
   const values = new Map<string, Set<string>>();
   g.forEachNode((_, a) => {
     const by = kinds.kind(a.layer, a.kind).colour_by;
-    const v = by ? a.fields[by] : undefined;
+    const v = by && Object.hasOwn(a.fields, by) ? a.fields[by] : undefined;
     if (by && typeof v === "string") values.set(by, (values.get(by) ?? new Set()).add(v));
   });
   const colours = new Map<string, string>();
@@ -44,7 +44,7 @@ export function styles(g: PGraph, kinds: Kinds, v: View) {
     const k = kinds.kind(a.layer, a.kind);
     let icon = a.stub ? "circle-dashed" : k.icon;
     for (const t of a.tags) icon = kinds.tag(a.layer, t)?.icon ?? icon;
-    const by = k.colour_by ? a.fields[k.colour_by] : undefined;
+    const by = k.colour_by && Object.hasOwn(a.fields, k.colour_by) ? a.fields[k.colour_by] : undefined;
     const colour = a.stub
       ? GREY
       : ((typeof by === "string" ? colours.get(`${k.colour_by}=${by}`) : undefined) ?? k.colour ?? GREY);

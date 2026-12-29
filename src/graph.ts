@@ -70,9 +70,13 @@ export function load(inputs: unknown[]): PGraph {
     for (let p = graph.getNodeAttribute(id, "parent"); p; p = graph.getNodeAttribute(p, "parent")) d++;
     graph.setNodeAttribute(id, "depth", d);
   });
+  // In full order, label too, so a stub takes the same name whatever order the files come in.
   const links = files
     .flatMap((f) => f.links)
-    .sort((a, b) => cmp(a.source, b.source) || cmp(a.target, b.target) || cmp(a.kind, b.kind));
+    .sort(
+      (a, b) =>
+        cmp(a.source, b.source) || cmp(a.target, b.target) || cmp(a.kind, b.kind) || cmp(a.label ?? "", b.label ?? ""),
+    );
   for (const l of links) {
     if (l.source === l.target) continue;
     if (!graph.hasNode(l.target)) {

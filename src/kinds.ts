@@ -93,7 +93,7 @@ function templateHref(where: string, v: unknown, hosts: string[]): string {
 }
 
 function icon(where: string, v: unknown) {
-  if (typeof v !== "string" || !(v in ICONS))
+  if (typeof v !== "string" || !Object.hasOwn(ICONS, v))
     fail(`${where} must be one of pgraph's icons (${Object.keys(ICONS).join(", ")})`);
 }
 
@@ -189,15 +189,18 @@ export class Kinds {
 
   /** A kind no file names is drawn plainly, not refused. */
   kind(layer: string, kind: string): Kind {
-    return this.byLayer.get(layer)?.kinds[kind] ?? { ...PLAIN, label: kind };
+    const kinds = this.byLayer.get(layer)?.kinds;
+    return kinds && Object.hasOwn(kinds, kind) ? kinds[kind] : { ...PLAIN, label: kind };
   }
 
   link(layer: string, kind: string): LinkKind {
-    return this.byLayer.get(layer)?.links?.[kind] ?? { label: kind };
+    const links = this.byLayer.get(layer)?.links;
+    return links && Object.hasOwn(links, kind) ? links[kind] : { label: kind };
   }
 
   tag(layer: string, tag: string) {
-    return this.byLayer.get(layer)?.tags?.[tag];
+    const tags = this.byLayer.get(layer)?.tags;
+    return tags && Object.hasOwn(tags, tag) ? tags[tag] : undefined;
   }
 
   hosts(layer: string): string[] {
@@ -230,18 +233,27 @@ export function fill(template: string, lookup: Lookup): string | undefined {
  */
 export function href(template: string, lookup: Lookup, hosts: string[]): string | undefined {
   let missing = false;
+  const encode = (v: string) => {
+    try {
+      return encodeURIComponent(v);
+    } catch {
+      // A broken character (a lone surrogate) gives no link, not an error.
+      missing = true;
+      return "";
+    }
+  };
   const out = template.replace(PLACE, (_, name: string, path: string) => {
     const v = scalar(lookup(name));
     if (v === undefined) {
       missing = true;
       return "";
     }
-    if (!path) return encodeURIComponent(v);
-    const parts = v.split("/");
-    if (parts.some((p) => p === ".." || p === ".")) missing = true;
-    return parts.map(encodeURIComponent).join("/");
+    return path ? v.split("/").map(encode).join("/") : encode(v);
   });
   if (missing) return undefined;
+  // No value may climb or stay put in the path, whether it kept its slashes or not.
+  const pathPart = out.replace(/^https:\/\/[^/]*/, "").split(/[?#]/)[0];
+  if (pathPart.split("/").some((p) => p === "." || p === "..")) return undefined;
   let url: URL;
   try {
     url = new URL(out);
